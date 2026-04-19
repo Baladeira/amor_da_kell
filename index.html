@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para Kel 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+    color: #333;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container { position: absolute; width: 100%; }
+
+h1 { font-size: 60px; }
+p { font-size: 28px; max-width: 800px; margin: 20px auto; }
+
+button {
+    padding: 18px 30px;
+    font-size: 20px;
+    border-radius: 12px;
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.hidden { display: none; }
+
+/* 💍 */
+.ring {
+    font-size: 70px;
+    animation: brilho 1.5s infinite alternate;
+}
+
+@keyframes brilho {
+    to { transform: scale(1.2); filter: drop-shadow(0 0 20px gold); }
+}
+
+/* 💖 corações */
+.heart {
+    position: fixed;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* 🎬 pedido */
+#pedido { color: white; }
+
+.fade {
+    opacity: 0;
+    animation: aparecer 2s forwards;
+}
+
+.delay1 { animation-delay: 1s; }
+.delay2 { animation-delay: 3s; }
+.delay3 { animation-delay: 5s; }
+.delay4 { animation-delay: 7s; }
+
+.destaque {
+    font-size: 50px;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+
+@keyframes aparecer {
+    to { opacity: 1; transform: translateY(-10px); }
+}
+
+/* 💬 letra */
+.letra {
+    font-size: 38px;
+    margin-top: 40px;
+    color: #ffccd5;
+    opacity: 0;
+    transition: 1s;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 100, 150, 0.8);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 AUDIO -->
+<audio id="musica" loop>
+    <source src="e-amor.mp3" type="audio/mpeg">
+</audio>
+
+<!-- telas -->
+<div class="container" id="inicio">
+    <h1>Oi, Kel 💖</h1>
+    <p>Eu fiz isso aqui só pra você...</p>
+    <button onclick="mostrarHistoria()">Clica aqui</button>
+</div>
+
+<div class="container hidden" id="historia">
+    <h1>Como tudo começou 🌸</h1>
+    <p>
+        Eu não sabia, mas naquele momento minha vida ia mudar completamente...
+        E hoje eu tenho certeza que foi uma das melhores coisas que já aconteceu comigo.
+    </p>
+    <button onclick="mostrarCarta()">Continuar 💌</button>
+</div>
+
+<div class="container hidden" id="carta">
+    <h1>Uma coisinha pra você 💖</h1>
+    <p>
+        Kel, eu posso não ser perfeito, mas tudo em mim escolhe você todos os dias.
+        Seu sorriso, seu jeito, tudo em você me faz feliz de um jeito que eu nem sei explicar.
+        Eu só queria que você soubesse o quanto você é importante pra mim.
+    </p>
+    <button onclick="irFinal()">Última coisa 👀</button>
+</div>
+
+<div class="container hidden" id="final">
+    <div class="ring">💍</div>
+    <p>Você aceita continuar essa história comigo?</p>
+    <button id="sim" onclick="resposta()">Sim 💖</button>
+    <button id="nao" onmouseover="fugir()">Não 😡</button>
+</div>
+
+<!-- 🎬 pedido -->
+<div class="container hidden" id="pedido">
+    <h1 class="fade">💖</h1>
+
+    <p class="fade delay1">
+        Kel... desde que você apareceu na minha vida,
+        tudo ficou mais bonito, mais leve, mais verdadeiro.
+    </p>
+
+    <p class="fade delay2">
+        Eu nunca imaginei sentir algo tão forte assim...
+        mas com você, tudo faz sentido.
+    </p>
+
+    <p class="fade delay3">
+        E eu não quero mais imaginar um futuro
+        onde você não esteja comigo...
+    </p>
+
+    <p class="fade delay4 destaque">
+        Quer namorar comigo? 💍
+    </p>
+
+    <p id="letra" class="letra"></p>
+</div>
+
+<script>
+let tentativas = 0;
+
+function mostrarHistoria() {
+    document.getElementById("inicio").classList.add("hidden");
+    document.getElementById("historia").classList.remove("hidden");
+}
+
+function mostrarCarta() {
+    document.getElementById("historia").classList.add("hidden");
+    document.getElementById("carta").classList.remove("hidden");
+}
+
+function irFinal() {
+    document.getElementById("carta").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+}
+
+function resposta() {
+    document.getElementById("final").classList.add("hidden");
+    document.body.style.background = "black";
+
+    // 🎵 toca a música
+    const musica = document.getElementById("musica");
+    musica.currentTime = 0;
+    musica.play();
+
+    explosaoAmor();
+
+    setTimeout(() => {
+        document.getElementById("pedido").classList.remove("hidden");
+    }, 500);
+
+    iniciarLetra();
+}
+
+function fugir() {
+    let nao = document.getElementById("nao");
+    let sim = document.getElementById("sim");
+
+    tentativas++;
+    sim.style.fontSize = (20 + tentativas * 10) + "px";
+
+    if (tentativas >= 3) {
+        nao.style.display = "none";
+        return;
+    }
+
+    nao.style.position = "absolute";
+    nao.style.left = Math.random() * 80 + "vw";
+    nao.style.top = Math.random() * 80 + "vh";
+}
+
+function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 30 + 15) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(criarCoracao, 150);
+
+function explosaoAmor() {
+    for (let i = 0; i < 80; i++) {
+        const el = document.createElement("div");
+        el.innerHTML = "💖";
+        el.style.position = "fixed";
+        el.style.left = "50%";
+        el.style.top = "50%";
+        el.style.fontSize = (Math.random() * 30 + 10) + "px";
+
+        let x = (Math.random() - 0.5) * 600;
+        let y = (Math.random() - 0.5) * 600;
+
+        el.style.transition = "1s";
+        document.body.appendChild(el);
+
+        setTimeout(() => {
+            el.style.transform = `translate(${x}px, ${y}px)`;
+            el.style.opacity = 0;
+        }, 10);
+
+        setTimeout(() => el.remove(), 1000);
+    }
+}
+
+function iniciarLetra() {
+    const letra = document.getElementById("letra");
+
+    const frases = [
+        "É amor... 💖",
+        "É algo que eu nunca senti antes...",
+        "É você que faz meu mundo ficar melhor...",
+        "É com você que eu quero estar todos os dias...",
+        "Não é só um momento...",
+        "É algo pra vida inteira...",
+        "E eu só quero viver tudo isso com você...",
+        "Pra sempre, Kel 💍❤️"
+    ];
+
+    let i = 0;
+
+    function mostrar() {
+        if (i >= frases.length) return;
+
+        letra.style.opacity = 0;
+
+        setTimeout(() => {
+            letra.innerHTML = frases[i];
+            letra.style.opacity = 1;
+        }, 800);
+
+        i++;
+        setTimeout(mostrar, 4000);
+    }
+
+    mostrar();
+}
+</script>
+
+</body>
+</html>
